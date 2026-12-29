@@ -6,11 +6,11 @@ export default function Home() {
     >
       <div className="max-w-xl">
         <h1 className="text-5xl tracking-tight text-white md:text-7xl">
-          Hi, I&apos;m Clark.
+          Hi, I&apos;m Clark,
         </h1>
         <p className="mt-6 text-2xl leading-snug text-white/70 md:text-3xl md:leading-snug">
-          I run a consumer app startup, and I&apos;m a private pilot based out of
-          San Francisco and Nashville.
+          a private pilot and consumer app startup founder based out of San
+          Francisco and Nashville.
         </p>
         <a
           href="mailto:me@clark.wang"
