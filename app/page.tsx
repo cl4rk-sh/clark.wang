@@ -9,9 +9,8 @@ export default function Home() {
           Hi, I&apos;m Clark.
         </h1>
         <p className="mt-6 text-2xl leading-snug text-white/70 md:text-3xl md:leading-snug">
-          I&apos;m 18, a student at Vanderbilt University, and a private pilot.
-          I run a consumer app startup, and I&apos;m based in San Francisco and
-          Nashville.
+          I run a consumer app startup, and I&apos;m a private pilot based out of
+          San Francisco and Nashville.
         </p>
         <a
           href="mailto:me@clark.wang"
