@@ -11,7 +11,7 @@ const instrumentSerif = Instrument_Serif({
 
 export const metadata: Metadata = {
   title: "Clark Wang",
-  description: "Web developer, AI Researcher, Student Pilot.",
+  description: "Student at Vanderbilt University, private pilot, and founder of a consumer app startup.",
 };
 
 export default function RootLayout({
