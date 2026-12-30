@@ -2,17 +2,93 @@
 @tailwind components;
 @tailwind utilities;
 
-@layer base {
-  html, body {
-    background-color: #020617;
-    margin: 0;
-    padding: 0;
-    overflow: hidden;
-    overscroll-behavior: none;
-  }
+body { margin: 0; background: #c3def3; }
+.flight {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 3rem 1.25rem 24svh;
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(#204f91, #5399d3 44%, #e1edfa 69%, #aac5df);
+  color: #fffef9;
+  font-family: var(--font-instrument-serif), serif;
+  text-align: center;
 }
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+.flight canvas {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+.flight section {
+  text-shadow: 0 2px 14px #10478466, 0 1px 4px #10346288;
+  will-change: transform;
+}
+.flight h1 {
+  font-size: clamp(4rem, min(12vw, 17svh), 12rem);
+  letter-spacing: -.045em;
+  line-height: 1.08;
+}
+.flight p {
+  margin: clamp(.8rem, 2.5svh, 2rem) auto 0;
+  max-width: 25em;
+  font-size: clamp(1.45rem, min(2.7vw,4.3svh), 3.1rem);
+  line-height: 1.16;
+  text-wrap: balance;
+}
+.flight a {
+  display: inline-block;
+  padding: .45em .1em;
+  font-size: clamp(1.25rem, min(2.1vw,3.4svh), 2.2rem);
+  margin-top: 2svh;
+}
+.flight a .typed > span {
+  text-decoration: underline 1px #ffffff99;
+  text-underline-offset: .23em;
+}
+.flight a:hover .typed > span { text-decoration-color: white; }
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .typed > span {
+    position: relative;
+    animation: type 1ms step-end var(--delay) backwards;
   }
+  .typed > span::after {
+    content: "";
+    position: absolute;
+    bottom: .15em;
+    left: 100%;
+    height: .85em;
+    width: max(1px, .025em);
+    background: currentColor;
+    opacity: 0;
+    animation: caret var(--hold) step-end var(--delay);
+  }
+  /* Begin on first paint, before the 3D scene has initialized. */
+  .flight canvas:not(.ready) + section {
+    animation: approach 1.9s linear both;
+  }
+  .flight a:focus-visible .typed > span,
+  .flight a:focus-visible .typed > span::after { animation: none; }
+}
+@keyframes approach {
+  0% { transform: translate(2.8svh, 1.5svh) rotate(1deg) scale(.53); opacity: .68 }
+  25% { transform: translate(2svh, 1.2svh) rotate(.58deg) scale(.67); opacity: .82 }
+  50% { transform: translate(1svh, .65svh) rotate(.26deg) scale(.82); opacity: .92 }
+  75% { transform: translate(.3svh, .2svh) rotate(.06deg) scale(.95); opacity: .98 }
+  100% { transform: none; opacity: 1 }
+}
+.flight canvas { transition: opacity .42s ease-out }
+.flight canvas:not(.ready) { opacity: 0 }
+@keyframes type { from { opacity: 0 } to { opacity: 1 } }
+@keyframes caret { from { opacity: 1 } to { opacity: 0 } }
+@media (max-aspect-ratio: 4/5) {
+  .flight { padding-bottom: 23svh }
+  .flight h1 { font-size: 18vw }
+  .flight p { max-width: 15em; font-size: clamp(1.32rem,5.5vw,2rem) }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flight section, .flight section > * { animation: none }
 }

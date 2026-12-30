@@ -21,6 +21,7 @@
     "react-dom": "18.3.1",
     "react-simple-typewriter": "^5.0.1",
     "react-snowfall": "^2.1.0",
+    "three": "^0.170.0",
     "tsparticles": "^3.5.0",
     "webgl-fluid-enhanced": "^0.8.0"
   },
